@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English.Learn — IELTS Tayyorgarlik</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Satoshi:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f5f0;--s1:#fff;--s2:#f0ede6;--s3:#e8e4dc;
+  --tx:#1a1a1a;--mu:#888;--mu2:#aaa;--bd:#e0dbd0;
+  --ac:#2d5a27;--ac2:#4a8f40;--acl:rgba(45,90,39,0.1);
+  --red:#c0392b;--r:14px;--r2:10px;
+}
+body{background:var(--bg);color:var(--tx);font-family:'Satoshi','DM Sans',sans-serif;font-size:15px;min-height:100vh}
+.page{display:none}.page.active{display:block}
+button{cursor:pointer;font-family:inherit}
+
+#loginPage{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);padding:20px}
+.login-card{background:var(--s1);border:1px solid var(--bd);border-radius:24px;padding:48px 40px;max-width:400px;width:100%;text-align:center;box-shadow:0 8px 40px rgba(0,0,0,0.06)}
+.login-icon{width:64px;height:64px;background:var(--ac);border-radius:18px;margin:0 auto 24px;display:flex;align-items:center;justify-content:center;font-size:32px}
+.login-card h1{font-family:'Syne',sans-serif;font-weight:800;font-size:26px;margin-bottom:8px}
+.login-card p{color:var(--mu);font-size:14px;margin-bottom:32px;line-height:1.6}
+.ln-inp{width:100%;background:var(--s2);border:1.5px solid var(--bd);border-radius:var(--r2);padding:14px 16px;font-size:15px;font-family:inherit;color:var(--tx);outline:none;transition:border-color .15s;margin-bottom:12px}
+.ln-inp:focus{border-color:var(--ac)}
+.ln-btn{width:100%;background:var(--ac);color:#fff;border:none;border-radius:var(--r2);padding:14px;font-size:15px;font-family:'Syne',sans-serif;font-weight:700;transition:all .15s}
+.ln-btn:hover{background:var(--ac2)}
+.ln-btn:active{transform:scale(0.98)}
+.users-list{margin-top:24px;text-align:left}
+.users-lbl{font-size:12px;color:var(--mu);margin-bottom:8px;font-weight:500}
+.user-chip{display:inline-flex;align-items:center;gap:6px;background:var(--s2);border:1px solid var(--bd);border-radius:100px;padding:5px 12px 5px 8px;font-size:12px;margin:3px;cursor:pointer;transition:all .12s}
+.user-chip:hover{background:var(--acl);border-color:var(--ac);color:var(--ac)}
+.uav{width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff}
+
+#mainPage{min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--s1);border-bottom:1px solid var(--bd);padding:0 20px;height:58px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.topbar-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:var(--ac)}
+.topbar-user{display:flex;align-items:center;gap:10px}
+.avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;flex-shrink:0}
+.uname{font-size:13px;font-weight:500}
+.logout-btn{background:none;border:1px solid var(--bd);border-radius:8px;padding:5px 11px;font-size:12px;color:var(--mu);transition:all .12s}
+.logout-btn:hover{border-color:var(--red);color:var(--red)}
+
+.home-wrap{max-width:700px;margin:0 auto;padding:32px 20px}
+.home-greet{margin-bottom:28px}
+.home-greet h2{font-family:'Syne',sans-serif;font-weight:800;font-size:24px;margin-bottom:6px}
+.home-greet p{color:var(--mu);font-size:14px}
+.xp-bar-wrap{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin-bottom:28px;display:flex;align-items:center;gap:16px}
+.xp-info{flex:1}
+.xp-lbl{font-size:12px;color:var(--mu);margin-bottom:6px;font-weight:500}
+.xp-bar{height:8px;background:var(--s3);border-radius:100px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:100px;transition:width .6s ease}
+.xp-num{font-family:'Syne',sans-serif;font-weight:700;font-size:20px;color:var(--ac);flex-shrink:0}
+
+.sections-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:500px){.sections-grid{grid-template-columns:1fr}}
+.sec-card{background:var(--s1);border:1.5px solid var(--bd);border-radius:var(--r);padding:20px;cursor:pointer;transition:all .18s}
+.sec-card:hover{border-color:var(--ac);transform:translateY(-2px);box-shadow:0 6px 20px rgba(45,90,39,0.1)}
+.sec-card:active{transform:translateY(0)}
+.sec-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px}
+.sec-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-bottom:5px}
+.sec-card p{font-size:12px;color:var(--mu);line-height:1.5}
+.sec-prog{margin-top:12px;height:4px;background:var(--s2);border-radius:100px;overflow:hidden}
+.sec-prog-fill{height:100%;border-radius:100px;transition:width .5s}
+.sec-done{font-size:11px;color:var(--mu);margin-top:6px}
+
+#sectionPage{min-height:100vh}
+.sec-header{background:var(--s1);border-bottom:1px solid var(--bd);padding:16px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100}
+.back-btn{background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:8px 14px;font-size:13px;color:var(--tx);display:flex;align-items:center;gap:6px;transition:all .12s}
+.back-btn:hover{border-color:var(--ac);color:var(--ac)}
+.sec-header-info h2{font-family:'Syne',sans-serif;font-weight:800;font-size:18px}
+.sec-header-info p{font-size:12px;color:var(--mu)}
+.sec-content{max-width:700px;margin:0 auto;padding:24px 20px;width:100%}
+
+.tabs{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap}
+.tab{background:var(--s2);border:1px solid var(--bd);border-radius:100px;padding:7px 16px;font-size:13px;color:var(--mu);transition:all .15s}
+.tab.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:500}
+.tab:hover:not(.on){border-color:var(--ac);color:var(--ac)}
+
+.lesson-list{display:flex;flex-direction:column;gap:10px}
+.lesson-item{background:var(--s1);border:1.5px solid var(--bd);border-radius:var(--r2);padding:16px 18px;cursor:pointer;display:flex;align-items:center;gap:14px;transition:all .15s}
+.lesson-item:hover{border-color:var(--ac);box-shadow:0 4px 12px rgba(45,90,39,0.08)}
+.lesson-item.done{background:rgba(45,90,39,0.04);border-color:rgba(45,90,39,0.2)}
+.lesson-num{width:36px;height:36px;border-radius:50%;background:var(--s2);border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;flex-shrink:0;transition:all .15s}
+.lesson-item.done .lesson-num{background:var(--ac);border-color:var(--ac);color:#fff}
+.lesson-info{flex:1}
+.lesson-title{font-weight:500;font-size:14px;margin-bottom:3px}
+.lesson-meta{font-size:12px;color:var(--mu)}
+.lesson-arrow{color:var(--mu2);font-size:18px;transition:transform .15s}
+.lesson-item:hover .lesson-arrow{transform:translateX(3px);color:var(--ac)}
+
+#lessonPage{min-height:100vh}
+.lesson-header{background:var(--s1);border-bottom:1px solid var(--bd);padding:14px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:100}
+.lesson-body{max-width:700px;margin:0 auto;padding:24px 20px;width:100%;padding-bottom:40px}
+.lesson-card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:24px;margin-bottom:16px}
+.lesson-card h3{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;margin-bottom:12px;color:var(--ac)}
+.lesson-card p,.lesson-card li{font-size:14px;line-height:1.8;color:#333}
+.lesson-card ul,.lesson-card ol{padding-left:20px;margin:10px 0}
+.example-box{background:var(--s2);border-left:3px solid var(--ac);border-radius:0 8px 8px 0;padding:12px 16px;margin:10px 0}
+.example-box p{font-size:13px;font-style:italic;color:#444}
+
+.q-item{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r2);padding:18px;margin-bottom:12px}
+.q-text{font-weight:500;font-size:14px;margin-bottom:14px;line-height:1.5}
+.q-opts{display:flex;flex-direction:column;gap:8px}
+.q-opt{background:var(--s2);border:1.5px solid var(--bd);border-radius:8px;padding:11px 14px;font-size:13px;text-align:left;color:var(--tx);transition:all .15s}
+.q-opt:hover:not(:disabled){border-color:var(--ac);background:var(--acl)}
+.q-opt.correct{background:rgba(45,90,39,0.1);border-color:var(--ac);color:var(--ac)}
+.q-opt.wrong{background:rgba(192,57,43,0.08);border-color:var(--red);color:var(--red)}
+.q-opt:disabled{cursor:default}
+.q-explain{font-size:12px;color:var(--mu);margin-top:8px;padding:8px 12px;background:var(--s2);border-radius:6px;display:none;line-height:1.5}
+.q-explain.show{display:block}
+.blank-inp{border:none;border-bottom:2px solid var(--ac);background:transparent;font-family:inherit;font-size:14px;color:var(--tx);padding:2px 6px;width:130px;outline:none;text-align:center}
+.check-btn{background:var(--ac);color:#fff;border:none;border-radius:8px;padding:9px 20px;font-size:13px;font-weight:500;margin-top:12px;transition:all .12s}
+.check-btn:hover{background:var(--ac2)}
+.answer-fb{font-size:13px;margin-top:8px;padding:8px 12px;border-radius:6px;display:none}
+.answer-fb.show{display:block}
+.answer-fb.ok{background:rgba(45,90,39,0.1);color:var(--ac)}
+.answer-fb.no{background:rgba(192,57,43,0.08);color:var(--red)}
+
+.complete-btn{width:100%;background:var(--ac);color:#fff;border:none;border-radius:var(--r2);padding:14px;font-family:'Syne',sans-serif;font-weight:700;font-size:15px;margin-top:8px;transition:all .15s}
+.complete-btn:hover{background:var(--ac2)}
+.complete-btn:active{transform:scale(0.98)}
+.complete-btn:disabled{background:var(--mu2);cursor:default}
+
+.ai-section{margin-top:24px}
+.ai-header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.ai-badge{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600}
+.chat-box{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.chat-msgs{padding:16px;min-height:120px;max-height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.6}
+.msg.ai{background:var(--s2);color:var(--tx);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.user{background:var(--ac);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.msg.typing{opacity:.6}
+.chat-input-row{display:flex;gap:8px;padding:12px;border-top:1px solid var(--bd)}
+.chat-inp{flex:1;background:var(--s2);border:1px solid var(--bd);border-radius:8px;padding:10px 13px;font-size:13px;font-family:inherit;color:var(--tx);outline:none;resize:none}
+.chat-inp:focus{border-color:var(--ac)}
+.send-btn{background:var(--ac);color:#fff;border:none;border-radius:8px;padding:10px 16px;font-size:13px;font-weight:600;flex-shrink:0;transition:all .12s}
+.send-btn:hover{background:var(--ac2)}
+.send-btn:disabled{background:var(--mu2)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-thumb{background:var(--bd);border-radius:4px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .3s ease forwards}
+</style>
+</head>
+<body>
+
+<div id="loginPage" class="page active">
+  <div class="login-card">
+    <div class="login-icon">📚</div>
+    <h1>English<span style="color:var(--ac)">.</span>Learn</h1>
+    <p>IELTS tayyorgarlik platformasi.<br>Ismingizni kiriting va boshlang!</p>
+    <input class="ln-inp" id="nameInp" type="text" placeholder="Ismingiz (masalan: Jasur)" maxlength="30" onkeydown="if(event.key==='Enter')login()">
+    <button class="ln-btn" onclick="login()">Kirish →</button>
+    <div class="users-list" id="prevUsers" style="display:none">
+      <div class="users-lbl">Oldingi foydalanuvchilar:</div>
+      <div id="userChips"></div>
+    </div>
+  </div>
+</div>
+
+<div id="mainPage" class="page">
+  <div class="topbar">
+    <div class="topbar-logo">English<span style="color:var(--tx)">.</span>Learn</div>
+    <div class="topbar-user">
+      <div class="avatar" id="topAvatar"></div>
+      <span class="uname" id="topName"></span>
+      <button class="logout-btn" onclick="logout()">Chiqish</button>
+    </div>
+  </div>
+  <div class="home-wrap fade-up">
+    <div class="home-greet">
+      <h2 id="greetMsg"></h2>
+      <p id="greetSub"></p>
+    </div>
+    <div class="xp-bar-wrap">
+      <div class="xp-info">
+        <div class="xp-lbl">Umumiy progress</div>
+        <div class="xp-bar"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+      </div>
+      <div class="xp-num" id="xpNum">0 XP</div>
+    </div>
+    <div class="sections-grid" id="sectionsGrid"></div>
+  </div>
+</div>
+
+<div id="sectionPage" class="page">
+  <div class="sec-header">
+    <button class="back-btn" onclick="goHome()">← Orqaga</button>
+    <div class="sec-header-info">
+      <h2 id="secTitle"></h2>
+      <p id="secSub"></p>
+    </div>
+  </div>
+  <div class="sec-content">
+    <div class="tabs" id="secTabs"></div>
+    <div id="secTabContent"></div>
+  </div>
+</div>
+
+<div id="lessonPage" class="page">
+  <div class="lesson-header">
+    <button class="back-btn" onclick="goSection()">← Orqaga</button>
+    <div style="flex:1">
+      <div id="lessonTitle" style="font-family:'Syne',sans-serif;font-weight:700;font-size:16px"></div>
+      <div id="lessonSub" style="font-size:12px;color:var(--mu)"></div>
+    </div>
+  </div>
+  <div class="lesson-body" id="lessonBody"></div>
+</div>
+
+<script>
+const COLORS=['#2d5a27','#1a4a8a','#8a3a1a','#5a1a8a','#1a7a5a','#8a6a1a'];
+const SECTIONS=[
+  {id:'grammar',icon:'✏️',color:'#2d5a27',title:'Grammar',desc:'Grammatika qoidalari va mashqlar',tabs:['Darslar','Mashqlar','AI Yordam'],
+   lessons:[
+    {id:'g1',title:'Present Tenses',meta:'Simple, Continuous, Perfect',
+     theory:`<h3>Present Tenses — Hozirgi zamon</h3><p><strong>Present Simple</strong> — odatiy harakatlar.</p><div class="example-box"><p>I <u>study</u> English every day.</p><p>She <u>works</u> at a hospital.</p></div><p><strong>Present Continuous</strong> — hozir sodir bo'layotgan harakat.</p><div class="example-box"><p>I <u>am studying</u> right now.</p></div><p><strong>Present Perfect</strong> — o'tgan, natijasi hozirda.</p><div class="example-box"><p>I <u>have finished</u> my homework.</p></div>`,
+     quiz:[
+      {q:'She ___ (work) every Monday.',type:'fill',answer:'works',hint:'he/she/it → verb+s'},
+      {q:'They ___ football right now.',type:'mc',opts:['play','are playing','have played','played'],correct:1,explain:'Hozir sodir bo\'layotgan → Present Continuous'},
+      {q:'I ___ never tried sushi.',type:'mc',opts:['have','did','am','will'],correct:0,explain:'Tajriba → Present Perfect: have + past participle'},
+     ]},
+    {id:'g2',title:'Past Tenses',meta:'Simple, Continuous, Perfect',
+     theory:`<h3>Past Tenses — O'tgan zamon</h3><p><strong>Past Simple</strong> — tugagan harakat.</p><div class="example-box"><p>I <u>visited</u> London last year.</p></div><p><strong>Past Continuous</strong> — o'tgan zamonda davom etgan.</p><div class="example-box"><p>I <u>was studying</u> when she called.</p></div><p><strong>Past Perfect</strong> — boshqa harakatdan oldin bo'lgan.</p><div class="example-box"><p>When I arrived, she <u>had already left</u>.</p></div>`,
+     quiz:[
+      {q:'When I arrived, she ___ already left.',type:'mc',opts:['has','had','was','did'],correct:1,explain:'Avvalroq tugagan → Past Perfect: had + past participle'},
+      {q:'I ___ (study) at 9pm yesterday.',type:'fill',answer:'was studying',hint:'Past Continuous: was/were + verb+ing'},
+      {q:'She didn\'t ___ to the party.',type:'mc',opts:['came','come','coming','comes'],correct:1,explain:'did/didn\'t dan keyin base form'},
+     ]},
+    {id:'g3',title:'Conditionals',meta:'Zero, First, Second, Third',
+     theory:`<h3>Conditionals — Shartli gaplar</h3><p><strong>Zero</strong> — har doim haqiqat.</p><div class="example-box"><p>If you heat water, it <u>boils</u>.</p></div><p><strong>First</strong> — ehtimoliy kelajak.</p><div class="example-box"><p>If I study hard, I <u>will pass</u>.</p></div><p><strong>Second</strong> — hozirgi hayoliy.</p><div class="example-box"><p>If I <u>had</u> time, I <u>would travel</u>.</p></div><p><strong>Third</strong> — o'tgan hayoliy.</p><div class="example-box"><p>If I <u>had studied</u>, I <u>would have passed</u>.</p></div>`,
+     quiz:[
+      {q:'If I had more money, I ___ a car.',type:'mc',opts:['will buy','would buy','bought','buy'],correct:1,explain:'2nd Conditional: would + base form'},
+      {q:'If it rains, we ___ stay inside.',type:'mc',opts:['will','would','had','were'],correct:0,explain:'1st Conditional: will + base form'},
+      {q:'If she ___ harder, she would have passed.',type:'fill',answer:'had studied',hint:'3rd Conditional: had + past participle'},
+     ]},
+    {id:'g4',title:'Passive Voice',meta:'Passiv gap qurish',
+     theory:`<h3>Passive Voice</h3><p>Formula: Subject + be + past participle</p><div class="example-box"><p>Active: The teacher explains the lesson.<br>Passive: The lesson <u>is explained</u> by the teacher.</p></div><div class="example-box"><p>Active: They built this bridge in 1990.<br>Passive: This bridge <u>was built</u> in 1990.</p></div>`,
+     quiz:[
+      {q:'The book ___ (write) by Tolkien.',type:'fill',answer:'was written',hint:'Past Passive: was/were + past participle'},
+      {q:'English ___ spoken all over the world.',type:'mc',opts:['is','was','has','are'],correct:0,explain:'Present Passive: is/are + past participle'},
+      {q:'The results ___ announced tomorrow.',type:'mc',opts:['will be','are being','were','has been'],correct:0,explain:'Future Passive: will be + past participle'},
+     ]},
+   ]},
+  {id:'vocabulary',icon:'📚',color:'#1a4a8a',title:'Vocabulary',desc:'So\'z boyligi va IELTS mavzulari',tabs:['Darslar','Mashqlar','AI Yordam'],
+   lessons:[
+    {id:'v1',title:'Environment',meta:'30 ta muhim so\'z',
+     theory:`<h3>Environment so'zlari</h3><ul><li><strong>sustainability</strong> — barqarorlik</li><li><strong>biodiversity</strong> — biologik xilma-xillik</li><li><strong>deforestation</strong> — o'rmonlarni qirish</li><li><strong>carbon footprint</strong> — uglerod izi</li><li><strong>renewable energy</strong> — qayta tiklanadigan energiya</li><li><strong>emissions</strong> — chiqindilar</li><li><strong>conservation</strong> — muhofaza</li><li><strong>ecosystem</strong> — ekotizim</li><li><strong>habitat</strong> — yashash muhiti</li><li><strong>climate change</strong> — iqlim o'zgarishi</li></ul><div class="example-box"><p>"Governments must invest in <u>renewable energy</u> to reduce <u>carbon emissions</u>."</p></div>`,
+     quiz:[
+      {q:'The gradual destruction of forests is called ___.',type:'mc',opts:['conservation','deforestation','sustainability','emission'],correct:1,explain:'Deforestation = o\'rmonlarni yo\'q qilish'},
+      {q:'Solar and wind power are types of ___ energy.',type:'fill',answer:'renewable',hint:'Qayta tiklanadigan = ?'},
+      {q:'All living organisms in an area form an ___.',type:'mc',opts:['habitat','emission','ecosystem','biodiversity'],correct:2,explain:'Ecosystem = barcha tirik organizmlar va muhit'},
+     ]},
+    {id:'v2',title:'Technology',meta:'30 ta muhim so\'z',
+     theory:`<h3>Technology so'zlari</h3><ul><li><strong>artificial intelligence</strong> — sun'iy intellekt</li><li><strong>automation</strong> — avtomatlashtirish</li><li><strong>algorithm</strong> — algoritm</li><li><strong>cybersecurity</strong> — kiberxavfsizlik</li><li><strong>digital divide</strong> — raqamli tafovut</li><li><strong>data privacy</strong> — ma'lumot maxfiyligi</li><li><strong>innovation</strong> — yangilik</li><li><strong>infrastructure</strong> — infratuzilma</li><li><strong>surveillance</strong> — kuzatuv</li><li><strong>obsolete</strong> — eskirgan</li></ul>`,
+     quiz:[
+      {q:'Replacement of workers by machines is ___.',type:'fill',answer:'automation',hint:'Avtomatlash...?'},
+      {q:'Protecting personal data online is ___.',type:'mc',opts:['algorithm','data privacy','infrastructure','surveillance'],correct:1,explain:'Data privacy = shaxsiy ma\'lumotlarni himoya qilish'},
+      {q:'Technology no longer useful is called ___.',type:'mc',opts:['innovative','digital','obsolete','automated'],correct:2,explain:'Obsolete = eskirgan'},
+     ]},
+    {id:'v3',title:'Education',meta:'25 ta muhim so\'z',
+     theory:`<h3>Education so'zlari</h3><ul><li><strong>curriculum</strong> — o'quv dasturi</li><li><strong>critical thinking</strong> — tanqidiy fikrlash</li><li><strong>vocational</strong> — kasbiy</li><li><strong>literacy</strong> — savodxonlik</li><li><strong>tuition</strong> — o'qish to'lovi</li><li><strong>assessment</strong> — baholash</li><li><strong>scholarship</strong> — stipendiya</li><li><strong>graduate</strong> — bitiruvchi</li><li><strong>higher education</strong> — oliy ta'lim</li></ul>`,
+     quiz:[
+      {q:'The subjects taught in school form the ___.',type:'fill',answer:'curriculum',hint:'O\'quv dasturi = ?'},
+      {q:'Money paid for university is ___.',type:'mc',opts:['scholarship','assessment','tuition','literacy'],correct:2,explain:'Tuition = o\'qish to\'lovi'},
+      {q:'The ability to read and write is ___.',type:'mc',opts:['curriculum','literacy','vocational','graduate'],correct:1,explain:'Literacy = savodxonlik'},
+     ]},
+   ]},
+  {id:'reading',icon:'📖',color:'#5a1a8a',title:'Reading',desc:'Matn o\'qish strategiyalari',tabs:['Darslar','Mashqlar','AI Yordam'],
+   lessons:[
+    {id:'r1',title:'Skimming & Scanning',meta:'Tez o\'qish texnikalari',
+     theory:`<h3>Skimming va Scanning</h3><p><strong>Skimming</strong> — matnning umumiy ma'nosini tez tushunish.</p><ul><li>Sarlavha, birinchi/oxirgi jumlalarni o'qing</li><li>Har paragrafning birinchi jumlasiga e'tibor bering</li></ul><p style="margin-top:12px"><strong>Scanning</strong> — aniq ma'lumotni tez topish.</p><ul><li>Raqamlar, nomlar, sanalarni qidirish</li><li>Kalit so'zni matnda izlash</li></ul><div class="example-box"><p>Strategiya: Avval savol → kalit so'z → scanning → javob.</p></div>`,
+     quiz:[
+      {q:'To find a specific date quickly, use ___.',type:'mc',opts:['skimming','scanning','summarising','paraphrasing'],correct:1,explain:'Aniq ma\'lumot izlash = Scanning'},
+      {q:'Skimming helps understand the ___ idea.',type:'fill',answer:'main',hint:'Asosiy = ?'},
+      {q:'In IELTS Reading, what to do FIRST?',type:'mc',opts:['Read whole text','Read questions first','Translate','Count paragraphs'],correct:1,explain:'Avval savollarni o\'qib kalit so\'zlarni aniqlash'},
+     ]},
+    {id:'r2',title:'True / False / Not Given',meta:'Eng qiyin tur',
+     theory:`<h3>True / False / Not Given</h3><ul><li><strong>TRUE</strong> — matnda tasdiqlangan</li><li><strong>FALSE</strong> — matnga zid</li><li><strong>NOT GIVEN</strong> — matnda hech narsa yo'q</li></ul><div class="example-box"><p><strong>Asosiy xato:</strong> NOT GIVEN ni FALSE deb yozish. Faqat matn bilan zid bo'lsa FALSE!</p></div>`,
+     quiz:[
+      {q:'Text says nothing about a topic. Answer is ___.',type:'mc',opts:['True','False','Not Given','Cannot Say'],correct:2,explain:'Matnda yo\'q = NOT GIVEN'},
+      {q:'If statement contradicts the text, answer is ___.',type:'fill',answer:'False',hint:'Zid = ?'},
+      {q:'The biggest mistake in T/F/NG is ___.',type:'mc',opts:['Writing True for False','Confusing Not Given with False','Reading slowly','Using own knowledge'],correct:1,explain:'Not Given va False ni aralashtirib yuborish!'},
+     ]},
+   ]},
+  {id:'writing',icon:'✍️',color:'#8a3a1a',title:'Writing',desc:'Task 1 va Task 2',tabs:['Darslar','Mashqlar','AI Yordam'],
+   lessons:[
+    {id:'w1',title:'Task 2 Tuzilishi',meta:'5 paragraf formula',
+     theory:`<h3>Writing Task 2 — Tuzilish</h3><ol style="margin:12px 0 12px 18px"><li><strong>Introduction</strong> — mavzuni qayta yozing + fikr</li><li><strong>Body 1</strong> — birinchi fikr + misol</li><li><strong>Body 2</strong> — ikkinchi fikr + misol</li><li><strong>Conclusion</strong> — xulosalang</li></ol><div class="example-box"><p>Kamida 250 so'z. PEE formula: Point → Explanation → Example</p></div>`,
+     quiz:[
+      {q:'Minimum words for Task 2?',type:'fill',answer:'250',hint:'Minimum = ?'},
+      {q:'What NOT to do in conclusion?',type:'mc',opts:['Summarise','Restate opinion','Introduce new ideas','Use linking words'],correct:2,explain:'Xulosada yangi fikr kiritilmaydi!'},
+      {q:'PEE stands for ___.',type:'mc',opts:['Point-Example-Evidence','Point-Explanation-Example','Proof-Example-Evidence','Point-Essay-Example'],correct:1,explain:'Point → Explanation → Example'},
+     ]},
+    {id:'w2',title:'Task 1 Grafik',meta:'Line, Bar, Pie',
+     theory:`<h3>Writing Task 1 — Grafik</h3><p>Kamida 150 so'z. Tuzilish:</p><ol style="margin:10px 0 10px 18px"><li>Introduction — grafikni tasvirlang</li><li>Overview — 2 ta asosiy tendentsiya</li><li>Detail 1 — raqamlar bilan</li><li>Detail 2 — qo'shimcha</li></ol><div class="example-box"><p>"rose significantly" / "declined gradually" / "reached a peak of" / "remained stable"</p></div>`,
+     quiz:[
+      {q:'Minimum words for Task 1?',type:'fill',answer:'150',hint:'Minimum = ?'},
+      {q:'What must ALWAYS be in Task 1?',type:'mc',opts:['Your opinion','Overview of main trends','Future predictions','Country comparisons'],correct:1,explain:'Overview — eng muhim qism!'},
+     ]},
+   ]},
+  {id:'listening',icon:'🎧',color:'#1a7a5a',title:'Listening',desc:'Tinglash strategiyalari',tabs:['Darslar','Mashqlar','AI Yordam'],
+   lessons:[
+    {id:'l1',title:'4 Section Strategiyasi',meta:'IELTS Listening formati',
+     theory:`<h3>IELTS Listening — 4 Section</h3><ul><li><strong>Section 1</strong> — 2 kishi suhbat — ENG OSON</li><li><strong>Section 2</strong> — 1 kishi, ma'lumot berish</li><li><strong>Section 3</strong> — akademik muhokama</li><li><strong>Section 4</strong> — ma'ruza — ENG QIYIN</li></ul><div class="example-box"><p>Strategiya: Audio boshlanishidan oldin savollarni o'qing. Kalit so'zlarni belgilang. Imloga e'tibor bering!</p></div>`,
+     quiz:[
+      {q:'Which section has an academic lecture?',type:'mc',opts:['Section 1','Section 2','Section 3','Section 4'],correct:3,explain:'Section 4 = bitta kishi akademik ma\'ruza — eng qiyin'},
+      {q:'What to do BEFORE the audio?',type:'fill',answer:'read the questions',hint:'Savollarni...?'},
+      {q:'Section 1 usually has ___.',type:'mc',opts:['A lecture','Two people talking','A radio programme','A documentary'],correct:1,explain:'Section 1 = 2 kishi suhbati'},
+     ]},
+   ]},
+  {id:'speaking',icon:'🎤',color:'#8a6a1a',title:'Speaking',desc:'IELTS Speaking 3 qismi',tabs:['Darslar','Mashqlar','AI Yordam'],
+   lessons:[
+    {id:'s1',title:'Part 1 — Oddiy savollar',meta:'1-4 daqiqa',
+     theory:`<h3>Speaking Part 1</h3><p>Oddiy savollar: uy, oila, ish, hobby.</p><div class="example-box"><p>❌ "Yes, I do."<br>✅ "Yes, I really enjoy reading because it helps me relax. For example, I often read before sleeping."</p></div><p><strong>Formula: Answer + Reason + Example</strong></p>`,
+     quiz:[
+      {q:'How long is Speaking Part 1?',type:'mc',opts:['30 sec','1-4 min','5-6 min','10 min'],correct:1,explain:'Part 1 = 1-4 daqiqa'},
+      {q:'Good answer formula is ___.',type:'fill',answer:'Answer + Reason + Example',hint:'3 ta qism bor...'},
+     ]},
+    {id:'s2',title:'Part 2 — Monolog',meta:'2 daqiqa gapirish',
+     theory:`<h3>Speaking Part 2 — Cue Card</h3><p>1 daqiqa tayyorlanish, 2 daqiqa gapirish.</p><div class="example-box"><p>Describe a person who influenced you.<br>• Who this person is<br>• How you know them<br>• What they did<br>• Why they influenced you</p></div><p>Har nuqtaga 25-30 soniya ajrating.</p>`,
+     quiz:[
+      {q:'Preparation time in Part 2?',type:'fill',answer:'1 minute',hint:'Tayyorlanish vaqti = ?'},
+      {q:'Speaking time in Part 2?',type:'mc',opts:['30 sec','1 minute','2 minutes','3 minutes'],correct:2,explain:'Part 2 = 2 daqiqa gapirish'},
+     ]},
+   ]},
+  {id:'tests',icon:'📝',color:'#555',title:'Tests',desc:'Aralash testlar',tabs:['Testlar','AI Yordam'],
+   lessons:[
+    {id:'t1',title:'Grammar Mix Test',meta:'5 savol',
+     theory:'',
+     quiz:[
+      {q:'If I ___ you, I would apologise.',type:'mc',opts:['am','was','were','will be'],correct:2,explain:'2nd Conditional: If I were you...'},
+      {q:'She ___ here for 10 years by next month.',type:'mc',opts:['will live','will have lived','has lived','would live'],correct:1,explain:'Future Perfect: will have + past participle'},
+      {q:'___ you mind closing the window?',type:'fill',answer:'Would',hint:'Iltimos = Would you mind...?'},
+      {q:'Not only ___ he fail, but he also lost his notes.',type:'mc',opts:['did','does','has','was'],correct:0,explain:'Inversion: Not only + auxiliary + subject'},
+      {q:'The report ___ submitted by Friday.',type:'mc',opts:['must','must be','should','would'],correct:1,explain:'Modal Passive: must be + past participle'},
+     ]},
+    {id:'t2',title:'Vocabulary Mix Test',meta:'5 savol',
+     theory:'',
+     quiz:[
+      {q:'The process of cities growing is called ___.',type:'fill',answer:'urbanisation',hint:'Shaharlarning o\'sishi = ?'},
+      {q:'"Lasting, not harming environment" means ___.',type:'mc',opts:['renewable','sustainable','biodiversity','emission'],correct:1,explain:'Sustainable = barqaror, atrof-muhitga zarar bermasdan'},
+      {q:'GDP stands for ___.',type:'mc',opts:['Global Development Plan','Gross Domestic Product','General Data Programme','Global Digital Privacy'],correct:1,explain:'GDP = Gross Domestic Product = Yalpi ichki mahsulot'},
+      {q:'A person who starts a business is an ___.',type:'fill',answer:'entrepreneur',hint:'Tadbirkor = ?'},
+      {q:'"Worldwide" is closest to ___.',type:'mc',opts:['local','national','global','regional'],correct:2,explain:'Global = worldwide = butun dunyo bo\'ylab'},
+     ]},
+   ]},
+];
+
+let currentUser=null,currentSection=null,currentLesson=null,currentSectionTab=0;
+function getUsers(){try{return JSON.parse(localStorage.getItem('el_users')||'{}')}catch(e){return{}}}
+function saveUsers(u){localStorage.setItem('el_users',JSON.stringify(u))}
+function getUserData(n){const u=getUsers();return u[n]||{xp:0,done:{}}}
+function saveUserData(n,d){const u=getUsers();u[n]=d;saveUsers(u)}
+function getColor(n){const c=COLORS;let h=0;for(let i=0;i<n.length;i++)h=n.charCodeAt(i)+((h<<5)-h);return c[Math.abs(h)%c.length]}
+function getInit(n){return n.slice(0,2).toUpperCase()}
+
+function showLogin(){
+  showPage('loginPage');
+  const users=getUsers(),names=Object.keys(users);
+  const prev=document.getElementById('prevUsers'),chips=document.getElementById('userChips');
+  if(names.length){prev.style.display='block';chips.innerHTML=names.map(n=>`<span class="user-chip" onclick="quickLogin('${n}')"><span class="uav" style="background:${getColor(n)}">${getInit(n)}</span>${n}</span>`).join('');}
+  else prev.style.display='none';
+}
+function login(){
+  const n=document.getElementById('nameInp').value.trim();
+  if(!n)return;
+  currentUser=n;
+  if(!getUsers()[n])saveUserData(n,{xp:0,done:{}});
+  showMain();
+}
+function quickLogin(n){currentUser=n;showMain()}
+function logout(){currentUser=null;showLogin()}
+
+function showMain(){
+  showPage('mainPage');
+  const data=getUserData(currentUser),color=getColor(currentUser);
+  document.getElementById('topAvatar').style.background=color;
+  document.getElementById('topAvatar').textContent=getInit(currentUser);
+  document.getElementById('topName').textContent=currentUser;
+  const h=new Date().getHours(),greet=h<12?'Xayrli tong':h<17?'Xayrli kun':'Xayrli kech';
+  document.getElementById('greetMsg').textContent=greet+', '+currentUser+'! 👋';
+  const total=SECTIONS.reduce((a,s)=>a+s.lessons.length,0),done=Object.values(data.done).filter(Boolean).length,pct=total?Math.round(done/total*100):0;
+  document.getElementById('xpFill').style.width=pct+'%';
+  document.getElementById('xpNum').textContent=data.xp+' XP';
+  document.getElementById('greetSub').textContent=done+'/'+total+' dars · '+pct+'% progress';
+  document.getElementById('sectionsGrid').innerHTML=SECTIONS.map(s=>{
+    const t=s.lessons.length,d=s.lessons.filter(l=>data.done[l.id]).length,p=t?Math.round(d/t*100):0;
+    return`<div class="sec-card fade-up" onclick="openSection('${s.id}')"><div class="sec-icon" style="background:${s.color}22">${s.icon}</div><h3>${s.title}</h3><p>${s.desc}</p><div class="sec-prog"><div class="sec-prog-fill" style="width:${p}%;background:${s.color}"></div></div><div class="sec-done">${d}/${t} dars · ${p}%</div></div>`;
+  }).join('');
+}
+
+function openSection(id){
+  currentSection=SECTIONS.find(s=>s.id===id);
+  if(!currentSection)return;
+  currentSectionTab=0;
+  document.getElementById('secTitle').textContent=currentSection.icon+' '+currentSection.title;
+  document.getElementById('secSub').textContent=currentSection.desc;
+  renderSecTabs();showPage('sectionPage');
+}
+function renderSecTabs(){
+  document.getElementById('secTabs').innerHTML=currentSection.tabs.map((t,i)=>`<button class="tab${i===currentSectionTab?' on':''}" onclick="switchSecTab(${i},this)">${t}</button>`).join('');
+  renderSecContent();
+}
+function switchSecTab(i,btn){
+  currentSectionTab=i;
+  document.querySelectorAll('#secTabs .tab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');renderSecContent();
+}
+function renderSecContent(){
+  const data=getUserData(currentUser),cont=document.getElementById('secTabContent'),tab=currentSection.tabs[currentSectionTab];
+  if(tab==='AI Yordam'){cont.innerHTML=buildAIChat('s_'+currentSection.id,'Bu '+currentSection.title+' bo\'limi haqida savolingizni yozing!');return;}
+  if(tab==='Testlar'||tab==='Darslar'){
+    cont.innerHTML='<div class="lesson-list">'+currentSection.lessons.map((l,i)=>{
+      const d=!!data.done[l.id];
+      return`<div class="lesson-item${d?' done':''}" onclick="openLesson('${l.id}')"><div class="lesson-num">${d?'✓':i+1}</div><div class="lesson-info"><div class="lesson-title">${l.title}</div><div class="lesson-meta">${l.meta}</div></div><div class="lesson-arrow">›</div></div>`;
+    }).join('')+'</div>';return;
+  }
+  if(tab==='Mashqlar'){
+    cont.innerHTML=currentSection.lessons.map(l=>`<div style="margin-bottom:16px"><div style="font-size:12px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px">${l.title}</div>${buildQuiz(l.quiz,l.id+'_ex')}</div>`).join('');
+  }
+}
+
+function openLesson(id){
+  for(const s of SECTIONS){const l=s.lessons.find(x=>x.id===id);if(l){currentLesson=l;currentSection=s;break;}}
+  if(!currentLesson)return;
+  document.getElementById('lessonTitle').textContent=currentLesson.title;
+  document.getElementById('lessonSub').textContent=currentSection.title+' · '+currentLesson.meta;
+  renderLesson();showPage('lessonPage');
+}
+function renderLesson(){
+  const data=getUserData(currentUser),done=!!data.done[currentLesson.id];
+  let html='';
+  if(currentLesson.theory)html+=`<div class="lesson-card">${currentLesson.theory}</div>`;
+  if(currentLesson.quiz?.length)html+=`<div class="lesson-card"><h3 style="color:#333;margin-bottom:16px">📝 Mashqlar</h3>${buildQuiz(currentLesson.quiz,currentLesson.id)}</div>`;
+  html+=`<button class="complete-btn" id="completeBtn" onclick="completeLesson()"${done?' disabled':''}>  ${done?'✓ Bajarildi':'Darsni tugatish → +10 XP'}</button>`;
+  html+=`<div class="ai-section"><div class="ai-header"><span style="font-weight:600">🤖 AI Yordam</span><span class="ai-badge">Claude AI</span></div>${buildAIChat('l_'+currentLesson.id,'Dars: '+currentLesson.title+'. Savolingizni yozing!')}</div>`;
+  document.getElementById('lessonBody').innerHTML=html;
+}
+
+function buildQuiz(questions,prefix){
+  if(!questions?.length)return'';
+  return'<div>'+questions.map((q,i)=>{
+    const qid=prefix+'_q'+i;
+    if(q.type==='fill'){
+      return`<div class="q-item" id="${qid}"><div class="q-text">${q.q.replace('___',`<input class="blank-inp" id="${qid}_inp" placeholder="${q.hint||'...'}")}</div><button class="check-btn" onclick="checkFill('${qid}','${q.answer}')">Tekshirish</button><div class="answer-fb" id="${qid}_fb"></div></div>`;
+    }
+    return`<div class="q-item" id="${qid}"><div class="q-text">${q.q}</div><div class="q-opts">${q.opts.map((o,j)=>`<button class="q-opt" id="${qid}_o${j}" onclick="checkMC('${qid}',${j},${q.correct},'${(q.explain||'').replace(/'/g,"\\'")}',${q.opts.length})">${o}</button>`).join('')}</div><div class="q-explain" id="${qid}_ex"></div></div>`;
+  }).join('')+'</div>';
+}
+function checkFill(qid,answer){
+  const inp=document.getElementById(qid+'_inp');if(!inp)return;
+  const val=inp.value.trim().toLowerCase(),correct=answer.toLowerCase(),fb=document.getElementById(qid+'_fb');
+  inp.disabled=true;
+  if(val===correct||correct.includes(val)&&val.length>2){fb.className='answer-fb show ok';fb.textContent='✓ To\'g\'ri! '+answer;}
+  else{fb.className='answer-fb show no';fb.textContent='✗ Noto\'g\'ri. To\'g\'ri: '+answer;}
+}
+function checkMC(qid,chosen,correct,explain,total){
+  for(let i=0;i<total;i++){const b=document.getElementById(qid+'_o'+i);if(b){b.disabled=true;if(i===correct)b.classList.add('correct');else if(i===chosen)b.classList.add('wrong');}}
+  const ex=document.getElementById(qid+'_ex');if(ex){ex.classList.add('show');ex.textContent='💡 '+explain;}
+}
+function completeLesson(){
+  const data=getUserData(currentUser);
+  if(!data.done[currentLesson.id]){data.done[currentLesson.id]=true;data.xp=(data.xp||0)+10;saveUserData(currentUser,data);
+    const btn=document.getElementById('completeBtn');if(btn){btn.textContent='✓ Bajarildi!';btn.disabled=true;}}
+}
+
+function buildAIChat(chatId,placeholder){
+  return`<div class="chat-box"><div class="chat-msgs" id="msgs_${chatId}"><div class="msg ai">Salom! ${placeholder} 😊</div></div><div class="chat-input-row"><textarea class="chat-inp" id="inp_${chatId}" placeholder="Savolingizni yozing..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendAI('${chatId}')}"></textarea><button class="send-btn" id="sbtn_${chatId}" onclick="sendAI('${chatId}')">→</button></div></div>`;
+}
+async function sendAI(chatId){
+  const inp=document.getElementById('inp_'+chatId),btn=document.getElementById('sbtn_'+chatId),msgs=document.getElementById('msgs_'+chatId);
+  if(!inp||!msgs)return;
+  const text=inp.value.trim();if(!text)return;
+  inp.value='';btn.disabled=true;
+  msgs.innerHTML+=`<div class="msg user">${text}</div><div class="msg ai typing" id="typ_${chatId}">...</div>`;
+  msgs.scrollTop=msgs.scrollHeight;
+  const ctx=`You are an English teacher helping with IELTS preparation (target band 6.0-6.5). Current section: ${currentSection?.title||'General'}${currentLesson?' lesson: '+currentLesson.title:''}. Answer in Uzbek language but use English examples. Be concise and helpful.`;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:500,system:ctx,messages:[{role:'user',content:text}]})});
+    const data=await res.json();
+    const reply=data.content?.[0]?.text||'Xato yuz berdi.';
+    const t=document.getElementById('typ_'+chatId);if(t){t.classList.remove('typing');t.innerHTML=reply.replace(/\n/g,'<br>');}
+  }catch(e){const t=document.getElementById('typ_'+chatId);if(t)t.textContent='Xato. Qayta urinib ko\'ring.';}
+  btn.disabled=false;msgs.scrollTop=msgs.scrollHeight;
+}
+
+function goHome(){showPage('mainPage');showMain()}
+function goSection(){showPage('sectionPage')}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const el=document.getElementById(id);if(el){el.classList.add('active');window.scrollTo(0,0);}}
+
+showLogin();
+</script>
+</body>
+</html>
